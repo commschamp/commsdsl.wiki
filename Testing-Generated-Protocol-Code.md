@@ -69,7 +69,8 @@ $> nmake install
 
 The FUZZ testing can be easily performed with [AFL](http://lcamtuf.coredump.cx/afl/)
 ```
-$> CC=afl-gcc CXX=afl-g++ cmake -DCMAKE_INSTALL_PREFIX=${PWD}/install -DOPT_BUILD_TEST=ON ..
+$> CC=afl-gcc CXX=afl-g++ cmake -DCMAKE_INSTALL_PREFIX=${PWD}/install \
+    -DOPT_BUILD_TEST=ON ..
 ```
 The [AFL](http://lcamtuf.coredump.cx/afl/) requires having initial input to work
 with. The simplest way is to create a single binary file with random input (even 

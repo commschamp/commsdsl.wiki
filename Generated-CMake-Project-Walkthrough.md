@@ -149,7 +149,8 @@ are built and installed as well. It is recommended to build **Release** version.
 ```
 $> cd /generated/project/dir
 $> mkdir build.tools && cd build.tools
-$> cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PWD}/install -DOPT_BUILD_PLUGIN=ON ..
+$> cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=${PWD}/install \
+    -DOPT_BUILD_PLUGIN=ON ..
 $> make install
 ```
 
