@@ -43,7 +43,8 @@ PC.
 ### Test Applications
 The [test](https://github.com/arobenko/cc.demo1.generated/tree/master/test)
 folder contains test application(s), which can be used as code reference and
-to test the generated protocol definition. Please refer to [!!!]()
+to test the generated protocol definition. Please refer to 
+[Testing Generated Protocol Code](https://github.com/arobenko/commsdsl/wiki/Testing-Generated-Protocol-Code)
 wiki page for more details on how to use them.
 
 # CMake Configuration.
@@ -87,7 +88,8 @@ such is not provided, everything is built and installed internally.
 
 The **OPT_TEST_OPTIONS**, **OPT_TEST_INTERFACE**, **OPT_TEST_FRAME**, and
 **OPT_TEST_INPUT_MESSAGES** variables allow customization and configuration
-of the test application(s), please refer to the [!!!]()
+of the test application(s), please refer to the 
+[Testing Generated Protocol Code](https://github.com/arobenko/commsdsl/wiki/Testing-Generated-Protocol-Code)
 wiki page for more details.
 
 # Build Examples
@@ -197,4 +199,5 @@ $> cmake -G "NMake Makefiles" \
 $> nmake install
 ```
 For more details on testing the protocol definition please refer to
-[!!!]() wiki page.
+[Testing Generated Protocol Code](https://github.com/arobenko/commsdsl/wiki/Testing-Generated-Protocol-Code) 
+wiki page.
