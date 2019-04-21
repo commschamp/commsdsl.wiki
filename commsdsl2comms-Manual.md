@@ -73,9 +73,9 @@ the generated code will be for the latest version including all the fields that
 were introduced at some stage and omitting all the deprecated and removed 
 ones. However, the **commsdsl2comms**
 utility allows generation of the code for any version of the protocol by using
-`-V` option. 
+`--force-schema-version` option. 
 ```
-$> /path/to/commsdsl2comms.sh -V 2 schema.xml
+$> /path/to/commsdsl2comms.sh --force-schema-version 2 schema.xml
 ```
 
 ### Selecting Minimal Remote Version
