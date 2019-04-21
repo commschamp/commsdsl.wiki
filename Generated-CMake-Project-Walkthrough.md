@@ -167,7 +167,7 @@ NOTE usage of **OPT_QT_DIR** variable to specify path to Qt5 libraries on Window
 system.
 
 In case the [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools)
-are build externally and path to its installation is provided using 
+are built externally and path to its installation is provided using 
 **OPT_CC_MAIN_INSTALL_DIR** variable, only the plugin without tools themselves
 is being built and installed.
 
