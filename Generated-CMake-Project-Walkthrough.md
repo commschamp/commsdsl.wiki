@@ -126,7 +126,7 @@ installation directory of the [COMMS library](https://github.com/arobenko/comms_
 the latter is **NOT** installed alongside the protocol definition library.
 
 In addition to protocols headers installation, the CMake project also contains
-target (**doc_<proj_name>**) to build doxygen documentation of the protocol.
+target **doc_<proj_name>** to build doxygen documentation of the protocol.
 For example for [cc.demo1.generated](https://github.com/arobenko/cc.demo1.generated)
 it is:
 
