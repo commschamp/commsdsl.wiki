@@ -79,15 +79,19 @@ option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
 # OPT_TEST_INPUT_MESSAGES - All input messages bundle for test applications, defaults to demo1::input::AllMessages.
 ```
 
-- Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications).
-- Option **OPT_BUILD_PLUGIN** enables build of the 
+Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications).
+
+Option **OPT_BUILD_PLUGIN** enables build of the 
 [CommsChampion Tools Plugin](#commschampion-tools-plugin). 
-- Option **OPT_NO_COMMS** excludes installation of the 
+
+Option **OPT_NO_COMMS** excludes installation of the 
 [COMMS library](https://github.com/arobenko/comms_champion#comms-library) headers
 alongside the defined protocol ones. 
-- Option **OPT_WARN_AS_ERR** option allows control of whether compilation warning 
+
+Option **OPT_WARN_AS_ERR** option allows control of whether compilation warning 
 causes an error.
-- Option **OPT_USE_CCACHE** controls usage of **ccache** utility on UNIX system to speed
+
+Option **OPT_USE_CCACHE** controls usage of **ccache** utility on UNIX system to speed
 the repeating builds.
 
 The **OPT_CC_TAG** variable allows overriding default tag of the
