@@ -23,6 +23,15 @@ All the available transport frames are defined in the
 [frame](https://github.com/arobenko/cc.demo1.generated/tree/master/include/demo1/frame) 
 folder / namespace.
 
+The various generated input messages bundles reside in the
+[input](https://github.com/arobenko/cc.demo1.generated/tree/master/include/demo1/input) 
+folder / namespace.
+
+All the available auxiliary `switch` statement based message dispatch functions are 
+defined in various files in the
+[dispatch](https://github.com/arobenko/cc.demo1.generated/tree/master/include/demo1/dispatch) 
+folder / namespace.
+
 All the available compile time configuration options of the protocol reside in the
 [options](https://github.com/arobenko/cc.demo1.generated/tree/master/include/demo1/options)
 folder / namespace.
@@ -55,10 +64,13 @@ something like this:
 ```
 option (OPT_BUILD_TEST "Build and install test applications." OFF)
 option (OPT_BUILD_PLUGIN "Build and install CommsChampion plugin." OFF)
-option (OPT_WARN_AS_ERR "Treat warning as error" ON)
+option (OPT_NO_COMMS "Forcefully exclude checkout and install of COMMS library. \
+    Works only if OPT_BUILD_TEST and OPT_BUILD_PLUGIN options weren't used" OFF)
+option (OPT_WARN_AS_ERR "Treat warning as error" ON)    
 option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
 
 # Other parameters:
+# OPT_CC_TAG - Override default tag of comms_champion project.
 # OPT_QT_DIR - Path to custom Qt5 install directory.
 # OPT_CC_MAIN_INSTALL_DIR - Path to CommsChampion external install directory (if such already built).
 # OPT_TEST_OPTIONS - Class name of the options for test applications, defaults to demo1::options::DefaultOptions.
@@ -66,12 +78,21 @@ option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
 # OPT_TEST_FRAME - Class name of the frame for test applications, defaults to demo1::frame::Frame.
 # OPT_TEST_INPUT_MESSAGES - All input messages bundle for test applications, defaults to demo1::input::AllMessages.
 ```
-Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications),
-while **OPT_BUILD_PLUGIN** enables build of the 
-[CommsChampion Tools Plugin](#commschampion-tools-plugin). The **OPT_WARN_AS_ERR**
-option allows control of whether compilation warning causes an error and the
-**OPT_USE_CCACHE** controls usage of **ccache** utility on UNIX system to speed
+
+- Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications).
+- Option **OPT_BUILD_PLUGIN** enables build of the 
+[CommsChampion Tools Plugin](#commschampion-tools-plugin). 
+- Option **OPT_NO_COMMS** excludes installation of the 
+[COMMS library](https://github.com/arobenko/comms_champion#comms-library) headers
+alongside the defined protocol ones. 
+- Option **OPT_WARN_AS_ERR** option allows control of whether compilation warning 
+causes an error.
+- Option **OPT_USE_CCACHE** controls usage of **ccache** utility on UNIX system to speed
 the repeating builds.
+
+The **OPT_CC_TAG** variable allows overriding default tag of the
+[comms_champion](https://github.com/arobenko/comms_champion) project used
+by the **commsdsl2comms** utility.
 
 The **OPT_QT_DIR** variable allows finding and using Qt5 libraries required by the
 [CommsChampion Tools](https://github.com/arobenko/comms_champion#commschampion-tools)
