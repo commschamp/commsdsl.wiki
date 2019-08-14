@@ -70,13 +70,20 @@ option (OPT_WARN_AS_ERR "Treat warning as error" ON)
 option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
 
 # Other parameters:
+# OPT_CMAKE_EXPORT_NAMESPACE - Set namespace for a protocol library
+#     exported via generated *Config.cmake file. Defaults to "cc".
 # OPT_CC_TAG - Override default tag of comms_champion project.
 # OPT_QT_DIR - Path to custom Qt5 install directory.
-# OPT_CC_MAIN_INSTALL_DIR - Path to CommsChampion external install directory (if such already built).
-# OPT_TEST_OPTIONS - Class name of the options for test applications, defaults to demo1::options::DefaultOptions.
-# OPT_TEST_INTERFACE - Class name of the interface for test applications, defaults to demo1::Message.
-# OPT_TEST_FRAME - Class name of the frame for test applications, defaults to demo1::frame::Frame.
-# OPT_TEST_INPUT_MESSAGES - All input messages bundle for test applications, defaults to demo1::input::AllMessages.
+# OPT_CC_MAIN_INSTALL_DIR - Path to CommsChampion external install directory
+#       (if such already built).
+# OPT_TEST_OPTIONS - Class name of the options for test applications,
+#       defaults to demo1::options::DefaultOptions.
+# OPT_TEST_INTERFACE - Class name of the interface for test applications,
+#       defaults to demo1::Message.
+# OPT_TEST_FRAME - Class name of the frame for test applications,
+#       defaults to demo1::frame::Frame.
+# OPT_TEST_INPUT_MESSAGES - All input messages bundle for test applications,
+#       defaults to demo1::input::AllMessages.
 ```
 
 Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications).
@@ -93,6 +100,9 @@ causes an error.
 
 Option **OPT_USE_CCACHE** controls usage of **ccache** utility on UNIX system to speed
 the repeating builds.
+
+The **OPT_CMAKE_EXPORT_NAMESPACE** variable allows choosing custom namespace in the cmake 
+import/export of the protocol library definition.
 
 The **OPT_CC_TAG** variable allows overriding default tag of the
 [comms_champion](https://github.com/arobenko/comms_champion) project used
@@ -227,3 +237,28 @@ $> nmake install
 For more details on testing the protocol definition please refer to
 [Testing Generated Protocol Code](https://github.com/arobenko/commsdsl/wiki/Testing-Generated-Protocol-Code) 
 wiki page.
+
+# CMake Import 
+When built and installed the project exports and installs the cmake target definition of the protocol library in `<install_dir>/lib/<protocol_name>/<protocol_name>Config.cmake` file, that can be imported in some other project that uses CMake as its build system.
+```
+list (APPEND CMAKE_PREFIX_PATH "/path/to/protocol/install/dir")
+find_package (demo1 NO_MODULE)
+if (NOT TARGET cc::demo1)
+    message (FATAL_ERROR "demo1 protocol definition hasn't been found)
+endif ()
+...
+target_link_libraries (my_proj cc::demo1)
+```
+Note, that **cc::** is a default namespace for exported project (stands for CommsChampion). It is possible to change it using **OPT_CMAKE_EXPORT_NAMESPACE** cmake variable described earlier. 
+
+Also note that protocol definition requires [COMMS library](https://github.com/arobenko/comms_champion#comms-library), which also needs to be found and imported into the project being built.
+```
+list (APPEND CMAKE_PREFIX_PATH "/path/to/comms_champion/install/dir")
+find_package (LibComms NO_MODULE)
+if (NOT TARGET cc::comms)
+    message (FATAL_ERROR "COMMS library hasn't been found)
+endif ()
+...
+target_link_libraries (my_proj cc::demo1 cc::comms)
+```
+Please also read [How to Use CommsChampion in CMake Projects](https://github.com/arobenko/comms_champion/wiki/How-to-Use-CommsChampion-in-CMake-Projects) wiki page
