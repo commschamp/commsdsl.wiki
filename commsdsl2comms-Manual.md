@@ -8,10 +8,10 @@ generated protocol code. Fuzz testing with [AFL](http://lcamtuf.coredump.cx/afl/
 also supported. 
 
 After reading this wiki page it is also recommended to read
-[Generated CMake Project Walkthrough](Generated-CMake-Project-Walkthrough.md) to
+[Generated CMake Project Walkthrough](https://github.com/arobenko/commsdsl/wiki/Generated-CMake-Project-Walkthrough) to
 get familiar with the structure of the generated output project as well as
-[Testing Generated Protocol Code](Testing-Generated-Protocol-Code.md) to understand
-how to fuzz test the generated protocol definition code.
+[Testing Generated Protocol Code](https://github.com/arobenko/commsdsl/wiki/Testing-Generated-Protocol-Code) 
+to understand how to fuzz test the generated protocol definition code.
 
 # Command Line Arguments
 The **commsds2comms** utility has multiple command line arguments, please
