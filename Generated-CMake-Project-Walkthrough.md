@@ -68,6 +68,7 @@ option (OPT_NO_COMMS "Forcefully exclude checkout and install of COMMS library. 
     Works only if OPT_BUILD_TEST and OPT_BUILD_PLUGIN options weren't used" OFF)
 option (OPT_WARN_AS_ERR "Treat warning as error" ON)    
 option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
+option (OPT_EXTERNALS_UPDATE_DISCONNECTED "Allow skip of external projects update." OFF)
 
 # Other parameters:
 # OPT_CMAKE_EXPORT_NAMESPACE - Set namespace for a protocol library
@@ -84,6 +85,8 @@ option (OPT_USE_CCACHE "Use of ccache on UNIX system" ON)
 #       defaults to demo1::frame::Frame.
 # OPT_TEST_INPUT_MESSAGES - All input messages bundle for test applications,
 #       defaults to demo1::input::AllMessages.
+# OPT_EXTERNALS_DIR - Directory where externals (comms_champion) are checked out,
+#       defaults to ${PROJECT_BINARY_DIR}/externals.
 ```
 
 Option **OPT_BUILD_TEST** enables build of the [Test Applications](#test-applications).
