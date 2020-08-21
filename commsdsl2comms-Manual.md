@@ -1,1 +1,1 @@
-Contents of this wiki page have been relocated to [doc/Manual_commsdsl2comms.md](https://github.com/arobenko/commsdsl/blob/master/doc/Manual_commsdsl2comms.md) file in the repository itself.
+Contents of this wiki page have been relocated to [doc/Manual_commsdsl2comms.md](https://github.com/commschamp/commsdsl/blob/master/doc/Manual_commsdsl2comms.md) file in the repository itself.
