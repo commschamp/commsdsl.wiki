@@ -1,1 +1,1 @@
-Contents of this wiki page have been relocated to the [doc/GeneratedProjectWalkthrough.md](https://github.com/arobenko/commsdsl/blob/master/doc/GeneratedProjectWalkthrough.md) file inside the repository.
+Contents of this wiki page have been relocated to the [doc/GeneratedProjectWalkthrough.md](https://github.com/commschamp/commsdsl/blob/master/doc/GeneratedProjectWalkthrough.md) file inside the repository.
