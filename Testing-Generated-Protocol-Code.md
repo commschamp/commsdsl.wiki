@@ -1,1 +1,1 @@
-Contents of this wiki page have been relocated to the [doc/TestingGeneratedProtocolCode.md](https://github.com/arobenko/commsdsl/blob/master/doc/TestingGeneratedProtocolCode.md) file inside the repository.
+Contents of this wiki page have been relocated to the [doc/TestingGeneratedProtocolCode.md](https://github.com/commschamp/commsdsl/blob/master/doc/TestingGeneratedProtocolCode.md) file inside the repository.
